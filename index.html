@@ -1,29 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Scratchpad</title>
-<link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starter Web App</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <h1>📝 Scratchpad login form</h1>
-    <div class="actions">
-      <button id="themeBtn" ...>🌙</button>
-    </div>
-  </header>
-  <main>
-    <textarea id="pad" placeholder="Start typing..."></textarea>
-    <footer class="statusbar">
-      <span id="status">Saved</span>
-      <span id="count">0 words · 0 characters</span>
-      <div class="buttons">
-        <button id="downloadBtn">Download</button>
-        <button id="clearBtn">Clear</button>
+  <main class="container">
+    <header class="header">
+      <h1>Starter Web App</h1>
+      <p class="subtitle">Clean HTML, CSS, and JavaScript starter template.</p>
+    </header>
+
+    <section class="card">
+      <div class="counter-display">
+        <span class="label">Count</span>
+        <span id="count" class="value">0</span>
       </div>
-    </footer>
+      <div class="actions">
+        <button id="decrementBtn" class="btn btn-secondary" type="button">-1</button>
+        <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+        <button id="incrementBtn" class="btn btn-primary" type="button">+1</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="noteForm" class="note-form">
+        <label for="noteInput" class="sr-only">Add a note</label>
+        <input
+          id="noteInput"
+          type="text"
+          placeholder="Add a quick note..."
+          autocomplete="off"
+          required
+        />
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <ul id="noteList" class="note-list" aria-live="polite"></ul>
+    </section>
   </main>
-  <script src="app.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
